@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marvel Heroes Portal</title>
+    <link rel="stylesheet" href="Css/bootstrap.min.css" />
+    <link rel="stylesheet" href="Css/all.css" />
+    <link rel="stylesheet" href="Css/style.css" />
+  </head>
+  <body class="z-0 bg-danger">
+    <!-- Overlay -->
+    <div
+      id="overlay"
+      class="position-fixed w-100 h-100 top-0 start-0 bg-dark"
+      style="opacity: 0.9; z-index: 9998; display: none"
+    ></div>
+
+    <!-- Modal -->
+    <div
+      id="translateModal"
+      class="d-none position-fixed bg-light p-4 rounded drop-in"
+      style="z-index:10000; top:50%; left:50%; transform:translate(-50%,-50%); min-width:300px; min-height:120px; box-shadow:0 0 40px 20px rgba(0,0,0,0.2);"
+    >
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="fs-4 fw-bold fst-italic text-danger">Marvel Universe</span>
+        <button type="button" class="btn-close" id="closeTranslateModal" aria-label="Close"></button>
+      </div>
+      <div class="mb-3">Hero database feature is still under development.</div>
+      <button type="button" class="btn btn-danger d-block m-auto" id="okTranslateModal">Ok</button>
+    </div>
+
+    <!-- Login Form -->
+    <form
+      class="firstForm d-none position-fixed bg-light h-80 w-50 p-4 rounded"
+      style="z-index: 9999"
+    >
+      <div class="form-group">
+        <h2 class="display-5 text-center text-danger fw-bold">Avengers Login</h2>
+        <label for="exampleInputEmail1">Hero Codename</label>
+        <input
+          type="email"
+          class="form-control"
+          id="exampleInputEmail1"
+          placeholder="Enter codename"
+        />
+        <small id="emailHelp" class="form-text text-muted">
+          Your identity is safe with S.H.I.E.L.D.
+        </small>
+      </div>
+      <div class="form-group">
+        <label for="exampleInputPassword1">Access Key</label>
+        <input
+          type="password"
+          class="form-control mb-3"
+          id="exampleInputPassword1"
+          placeholder="Password"
+        />
+      </div>
+      <div class="form-group form-check">
+        <input type="checkbox" class="form-check-input" id="exampleCheck1" />
+        <label class="form-check-label" for="exampleCheck1">Remember me</label>
+      </div>
+      <button
+        type="submit"
+        id="submitBtn"
+        class="btn btn-danger mt-3 d-block m-auto"
+      >
+        Enter HQ
+      </button>
+    </form>
+
+    <!-- Signup Form -->
+    <form
+      class="firstForm1 d-none position-fixed bg-light h-80 w-50 p-1 rounded"
+      style="z-index: 9999"
+    >
+      <div class="form-group">
+        <h2 class="display-5 text-center text-danger fw-bold">Join the Avengers</h2>
+        <label for="signupEmail">Hero Codename</label>
+        <input
+          type="email"
+          class="form-control"
+          id="signupEmail"
+          placeholder="Enter codename"
+        />
+        <small id="emailHelp" class="form-text text-muted">
+          Your identity is safe with S.H.I.E.L.D.
+        </small>
+      </div>
+      <div class="form-group">
+        <label for="signupPassword">Access Key</label>
+        <input
+          type="password"
+          class="form-control mb-3"
+          id="signupPassword"
+          placeholder="Password"
+        />
+        <label for="confirmPassword">Confirm Access Key</label>
+        <input
+          type="password"
+          class="form-control mb-3"
+          id="confirmPassword"
+          placeholder="Confirm Password"
+        />
+      </div>
+      <button
+        type="submit"
+        id="submitBtn"
+        class="btn btn-danger mt-3 d-block m-auto"
+      >
+        Become a Hero
+      </button>
+    </form>
+
+    <!-- Header -->
+    <header
+      class="p-2 bg-dark text-white position-sticky top-0 m-auto"
+      style="z-index: 9997"
+    >
+
+   <header class="p-2 bg-dark text-white position-sticky top-0" style="z-index: 9997">
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+      
+      <!-- Marvel Logo -->
+      <div class="vr"></div>
+      <a href="/" class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none">
+        <svg class="bi mx-2" width="60" height="40" role="img" aria-label="Marvel Logo">
+          <image href="Images/6d81143b-dcc7-4850-8cd8-5c047579bc36_removalai_preview.png" width="60" height="40" />
+        </svg>
+      </a>
+      <div class="vr"></div>
+
+      <!-- Navigation Links -->
+      <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+        <li><a href="#" class="nav-link px-2 text-white hover-border">Home</a></li>
+        <li><a href="#" class="nav-link px-2 text-white hover-border">Heroes</a></li>
+        <li><a href="#" class="nav-link px-2 text-white hover-border">Movies</a></li>
+        <li><a href="#" class="nav-link px-2 text-white hover-border">Comics</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-danger" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Teams
+          </a>
+          <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <a class="dropdown-item" href="#">Avengers</a>
+            <a class="dropdown-item" href="#">X-Men</a>
+            <a class="dropdown-item" href="#">Guardians of the Galaxy</a>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Mobile Toggle -->
+      <button class="btn btn-danger d-md-none d-inline" id="toggleHeaderMenu" style="font-size: 1rem">
+        &hellip;
+      </button>
+
+      <!-- Search + Auth Buttons -->
+      <div class="text-center d-none d-md-block" id="headerMenu">
+        <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3 d-inline-block" role="search">
+          <input type="search" class="form-control form-control-dark text-bg-dark" placeholder="Search heroes..." aria-label="Search" />
+        </form>
+        <button type="button" class="btn btn-outline-light me-2" id="loginBtn">Avengers Login</button>
+        <button type="button" class="btn btn-danger" id="signUpBtn">Join the Avengers</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Social Media Bar -->
+<div class="container-fluid position-fixed myNav">
+  <ul class="navbar-nav col-12">
+    <li class="nav-item">
+      <a class="nav-link text-primary fs-3" href="#"><i class="fab fa-facebook"></i></a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-primary fs-3" href="#"><i class="fab fa-instagram"></i></a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-primary fs-3" href="#"><i class="fab fa-twitter"></i></a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-primary fs-3" href="#"><i class="fab fa-youtube"></i></a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-primary fs-3" href="#"><i class="fab fa-tiktok"></i></a>
+    </li>
+  </ul>
+</div>
+
+<!-- Marvel Carousel -->
+<div id="carouselExampleCaptions" class="carousel slide position-relative" data-bs-ride="carousel">
+  <nav class="navbar carousel-vertical-navbar"></nav>
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner">
+    <!-- Slide 1: Hulk -->
+    <div class="carousel-item active">
+      <img src="Images/hulk.jpg" class="d-block w-100" alt="Hulk" />
+      <div class="carousel-caption d-none d-md-block" style="background-color:#2e7d32;">
+        <h5>Hulk</h5>
+        <p>Dr. Bruce Banner transforms into the Hulk — a green powerhouse fueled by rage, smashing through any obstacle.</p>
+        <button class="btn btn-outline-light">Explore</button>
+      </div>
+    </div>
+    <!-- Slide 2: Spider-Man -->
+    <div class="carousel-item">
+      <img src="Images/spiderman.jpg" class="d-block w-100" alt="Spider-Man" />
+      <div class="carousel-caption d-none d-md-block" style="background-color:#1565c0;">
+        <h5>Spider-Man</h5>
+        <button class="btn btn-outline-light">Explore</button>
+      </div>
+    </div>
+    <!-- Slide 3: Captain America -->
+    <div class="carousel-item">
+      <img src="Images/captainamerica.jpg" class="d-block w-100" alt="Captain America" />
+      <div class="carousel-caption d-none d-md-block" style="background-color:#b71c1c;">
+        <h5>Captain America</h5>
+        <p>Steve Rogers, the first Avenger, fights for freedom and justice with his iconic vibranium shield.</p>
+        <button class="btn btn-outline-light">Explore</button>
+      </div>
+    </div>
+  </div>
+  <!-- Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+   <!-- Marvel Hero Banner -->
+<div class="p-4 p-md-5 mb-4 rounded text-black bg-white shadow-lg">
+  <div class="col-lg-6 px-0">
+    <h1 class="display-4 fst-italic fw-bold">
+      Welcome To Marvel Heroes Blog
+    </h1>
+    <p class="lead my-3">
+      Step into the Marvel Universe — discover epic stories of heroes, villains,
+      and legendary battles that inspire generations. From Avengers to X‑Men,
+      explore the world where courage meets destiny.
+    </p>
+    <button
+      class="btn btn-outline-light btn-lg px-4 shadow-lg text-black"
+      id="continueButton"
+    >
+      Continue reading...
+    </button>
+  </div>
+</div>
+
+   
+
+<!-- Collapsible Hero Info Section -->
+<div class="accordion" id="heroAccordion">
+
+  <!-- Hulk -->
+  <div class="card mb-3 border-0 shadow-sm">
+    <div class="card-header bg-success text-white fw-bold fs-4">
+      <a class="btn text-white w-100 text-start" data-bs-toggle="collapse" href="#collapseHulk">
+        Hulk
+      </a>
+    </div>
+    <div id="collapseHulk" class="collapse" data-bs-parent="#heroAccordion">
+      <div class="card-body bg-light text-dark fs-5 fst-italic">
+        Dr. Bruce Banner transforms into the Hulk when angered — unleashing unstoppable strength and resilience.
+      </div>
+    </div>
+  </div>
+
+  <!-- Spider-Man -->
+  <div class="card mb-3 border-0 shadow-sm">
+    <div class="card-header bg-primary text-white fw-bold fs-4">
+      <a class="btn text-white w-100 text-start" data-bs-toggle="collapse" href="#collapseSpiderman">
+        Spider-Man
+      </a>
+    </div>
+    <div id="collapseSpiderman" class="collapse" data-bs-parent="#heroAccordion">
+      <div class="card-body bg-light text-dark fs-5 fst-italic">
+        Peter Parker, the friendly neighborhood Spider-Man, gained his powers from a radioactive spider bite and protects New York City.
+      </div>
+    </div>
+  </div>
+
+  <!-- Captain America -->
+  <div class="card mb-3 border-0 shadow-sm">
+    <div class="card-header bg-danger text-white fw-bold fs-4">
+      <a class="btn text-white w-100 text-start" data-bs-toggle="collapse" href="#collapseCaptain">
+        Captain America
+      </a>
+    </div>
+    <div id="collapseCaptain" class="collapse" data-bs-parent="#heroAccordion">
+      <div class="card-body bg-light text-dark fs-5 fst-italic">
+        Steve Rogers, the first Avenger, embodies courage and justice, wielding his iconic vibranium shield in defense of freedom.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+
+<!-- Translate Hero Quotes: Arabic → English -->
+<div class="card my-4 shadow-sm border-0">
+  <div class="card-header text-center fs-3 fw-bold bg-danger text-white">
+    Translate Hero Quotes (Arabic → English)
+  </div>
+  <div class="card-body bg-light text-dark">
+    <form>
+      <label class="form-label fw-semibold">Write and Translate</label>
+      <textarea class="form-control mb-3" rows="3" placeholder="Type here..."></textarea>
+      <button type="button" class="btn btn-danger fw-bold" id="translateBtn">Translate</button>
+    </form>
+  </div>
+</div>
+
+<!-- Translate Hero Quotes: Arabic → French -->
+<div class="card my-4 shadow-sm border-0">
+  <div class="card-header text-center fs-3 fw-bold bg-primary text-white">
+    Translate Hero Quotes (Arabic → French)
+  </div>
+  <div class="card-body bg-light text-dark">
+    <form>
+      <label class="form-label fw-semibold">Write and Translate</label>
+      <textarea class="form-control mb-3" rows="3" placeholder="Type here..."></textarea>
+      <button type="button" class="btn btn-primary fw-bold" id="translateBtn">Translate</button>
+    </form>
+  </div>
+</div>
+
+<!-- Translate Hero Quotes: Arabic → German -->
+<div class="card my-4 shadow-sm border-0">
+  <div class="card-header text-center fs-3 fw-bold bg-success text-white">
+    Translate Hero Quotes (Arabic → German)
+  </div>
+  <div class="card-body bg-light text-dark">
+    <form>
+      <label class="form-label fw-semibold">Write and Translate</label>
+      <textarea class="form-control mb-3" rows="3" placeholder="Type here..."></textarea>
+      <button type="button" class="btn btn-success fw-bold" id="translateBtn">Translate</button>
+    </form>
+  </div>
+</div>
+
+
+<div class="container-fluid col-12 scrollingBg">
+</div>
+<div class="container-fluid my-5">
+  <div class="p-5 text-center bg-light rounded-3 shadow-sm">
+    <h1 class="fw-bold text-black">
+      Popular Marvel Heroes
+    </h1>
+  </div>
+</div>
+
+  <div class="album py-5 bg-body-tertiary">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Row 1 -->
+      <div class="col-md-4 col-12">
+        <div class="card shadow-lg border-0">
+          <img src="Images/hulk.jpg" class="card-img-top" alt="Hulk" style="object-fit: cover; width: 100%; height: 350px;">
+          <div class="card-body text-center">
+            <h4 class="display-6 text-dark fw-bold">Hulk</h4>
+            <button class="btn btn-success fw-bold">Show</button>
+            <p class="card-text mt-2 text-dark fs-5">Bruce Banner transforms into the Hulk when angered — unleashing unstoppable strength and resilience.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-12">
+        <div class="card shadow-lg border-0">
+          <img src="Images/spiderman.jpg" class="card-img-top" alt="Spider-Man" style="object-fit: cover; width: 100%; height: 350px;">
+          <div class="card-body text-center">
+            <h4 class="display-6 text-dark fw-bold">Spider-Man</h4>
+            <button class="btn btn-primary fw-bold">Show</button>
+            <p class="card-text mt-2 text-dark fs-5">Peter Parker, the friendly neighborhood Spider-Man, protects New York City with agility and wit.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-12">
+        <div class="card shadow-lg border-0">
+          <img src="Images/captainamerica.jpg" class="card-img-top" alt="Captain America" style="object-fit: fill; width: 100%; height: 350px;">
+          <div class="card-body text-center">
+            <h4 class="display-6 text-dark fw-bold">Captain America</h4>
+            <button class="btn btn-danger fw-bold">Show</button>
+            <p class="card-text mt-2 text-dark fs-5">Steve Rogers, the first Avenger, embodies courage and justice with his iconic vibranium shield.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="col-md-4 col-12">
+        <div class="card shadow-lg border-0">
+          <img src="Images/thor.jpg" class="card-img-top" alt="Thor" style="object-fit: fill; width: 100%; height: 350px;">
+          <div class="card-body text-center">
+            <h4 class="display-6 text-dark fw-bold">Thor</h4>
+            <button class="btn btn-warning fw-bold">Show</button>
+            <p class="card-text mt-2 text-dark fs-5">The God of Thunder wields Mjolnir, defending realms with lightning and unmatched power.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-12">
+        <div class="card shadow-lg border-0">
+          <img src="Images/ironman.jpg" class="card-img-top" alt="Iron Man" style="object-fit: fill; width: 100%; height: 350px;">
+          <div class="card-body text-center">
+            <h4 class="display-6 text-dark fw-bold">Iron Man</h4>
+            <button class="btn btn-danger fw-bold">Show</button>
+            <p class="card-text mt-2 text-dark fs-5">Tony Stark, genius inventor, built the Iron Man suit to protect the world and lead the Avengers.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-12">
+        <div class="card shadow-lg border-0">
+          <img src="Images/blackpanther.jpg" class="card-img-top" alt="Black Panther" style="object-fit: fill; width: 100%; height: 350px;">
+          <div class="card-body text-center">
+            <h4 class="display-6 text-dark fw-bold">Black Panther</h4>
+            <button class="btn btn-dark fw-bold">Show</button>
+            <p class="card-text mt-2 text-dark fs-5">King T’Challa of Wakanda fights with honor, blending advanced technology and tradition.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3 (centered 2 cards) -->
+      <div class="col-md-4 col-12 mx-auto">
+        <div class="card shadow-lg border-0">
+          <img src="Images/doctorstrange.jpg" class="card-img-top" alt="Doctor Strange" style="object-fit: fill; width: 100%; height: 350px;">
+          <div class="card-body text-center">
+            <h4 class="display-6 text-dark fw-bold">Doctor Strange</h4>
+            <button class="btn btn-info fw-bold">Show</button>
+            <p class="card-text mt-2 text-dark fs-5">Master of the Mystic Arts, Stephen Strange defends reality with sorcery and intellect.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-12 mx-auto">
+        <div class="card shadow-lg border-0">
+          <img src="Images/scarletwitch.jpg" class="card-img-top" alt="Scarlet Witch" style="object-fit: cover; width: 100%; height: 350px;">
+          <div class="card-body text-center">
+            <h4 class="display-6 text-dark fw-bold">Scarlet Witch</h4>
+            <button class="btn btn-danger fw-bold">Show</button>
+            <p class="card-text mt-2 text-dark fs-5">Wanda Maximoff channels chaos magic, wielding immense power to reshape reality itself.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+      <div class="container-fluid col-12 scrollingBg">
+</div>
+<div class="container-fluid my-5">
+  <div class="p-5 text-center bg-light rounded-3">
+    <h1 class="text-dark fw-bold">.. Thanks For ..</h1>
+  </div>
+</div>
+
+
+    <div class="container-fluid">
+      <div class="row text-center d-flex flex-wrap">
+        <div class="col-sm-4 col-12 mx-auto rounded ceo-img position-relative thanksCard" style="background-image: url(Images/ceo6.jpg) ;">
+          <div class="overlay"></div>
+          <div class="thanksContent text-start text-white p-3 position-relative z-1 fw-bold fs-5 d-flex flex-column justify-content-between h-100">
+            <p>All thanks and appreciation <br> &#128336; June 28, 2025</p>
+            <div>
+              <img src="Images/ceo6.jpg" class="rounded-circle border border-3" style="width:100px; height:130px;">
+              <div class="ms-3">
+                <div class="fw-bold">Eng. Salem Mohamed</div>
+                <div class="small">Director Of UI/UX</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="col-sm-4 col-12 mx-auto rounded ceo-img position-relative thanksCard" style="background-image: url(Images/ceo7.jpg) ;">
+          <div class="overlay"></div>
+          <div class="thanksContent text-start text-white p-3 position-relative z-1 fw-bold fs-5 d-flex flex-column justify-content-between h-100">
+            <p>All thanks and appreciation <br> &#128336; June 28, 2025</p>
+            <div>
+              <img src="Images/ceo7.jpg" class="rounded-circle border border-3" style="width:100px; height:130px;">
+              <div class="ms-3">
+                <div class="fw-bold">Eng. Salem Mohamed</div>
+                <div class="small">Director Of UI/UX</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="col-sm-4 col-12 mx-auto rounded ceo-img position-relative thanksCard" style="background-image: url(Images/ceo5.jpg) ;">
+          <div class="overlay"></div>
+          <div class="thanksContent text-start text-white p-3 position-relative z-1 fw-bold fs-5 d-flex flex-column justify-content-between h-100">
+            <p>All thanks and appreciation <br> &#128336; June 28, 2025</p>
+            <div>
+              <img src="Images/ceo5.jpg" class="rounded-circle border border-3" style="width:100px; height:130px;">
+              <div class="ms-3">
+                <div class="fw-bold">Eng. Salem Mohamed</div>
+                <div class="small">Director Of UI/UX</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+       
+      </div>
+    </div>
+     <h1 class="display-1 text-center text-white my-5 fw-bold">Marvel News</h1>
+<div class="container-fluid">
+  <div class="row">
+    <div class="card col-12 shadow-lg mb-5 bg-body rounded podcast-card d-flex flex-row align-items-between" style="max-width: 100%; margin: 40px auto; min-height: 280px;">
+      <div class="podcast-card-body-wrap flex-grow-1 d-flex flex-column" style="min-width:0;">
+        <div class="card-body d-flex flex-column justify-content-between">
+          <div>
+            <h3 class="card-title fw-bold text-dark">Marvel Endgame</h3>
+            <p class="card-subtitle text-dark mb-2">20/3/2020</p>
+            <div class="mb-3">
+              <label for="podcastProgress" class="form-label text-dark fw-bold" style="font-size:0.9rem;">Progress</label>
+              <div class="progress" style="height: 8px;">
+                <div class="progress-bar bg-danger" id="podcastProgress" role="progressbar" style="width: 60%;" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+            <p class="card-text text-dark" style="font-size:1rem;">
+            The Avengers face their greatest challenge yet. After the devastating events caused by Thanos, Earth's mightiest heroes must unite one final time. Sacrifice, courage, and destiny collide as they fight to restore balance to the universe. This is the Endgame — where legends rise, bonds are tested, and the fate of all rests in their hands.
+            </p>
+          </div>
+          <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-danger flex-fill fw-bold"><i class="fas fa-podcast me-2"></i>Podcast</button>
+            <button class="btn btn-outline-dark flex-fill fw-bold"><i class="far fa-clock me-2"></i>43 mins</button>
+            <button class="btn btn-dark flex-fill fw-bold"><i class="fas fa-play me-2"></i>Play Episode</button>
+          </div>
+        </div>
+      </div>
+      <div class="podcast-img-container" style="flex: 0 0 40%; max-width: 100%; margin-right:-10px">
+        <img src="Images/prod1.jpg" alt="Podcast" class="podcast-img" style="width: 100%; height: 100%; object-fit: cover; border-radius: 0 0.375rem 0.375rem 0;" />
+      </div>
+    </div>
+  </div>
+</div>
+
+  <div class="row">
+  <div class="card col-12 shadow-lg mb-5 bg-body rounded podcast-card d-flex flex-row align-items-between" style="max-width: 100%; margin: 40px auto; min-height: 280px;">
+    <div class="podcast-card-body-wrap flex-grow-1 d-flex flex-column" style="min-width:0;">
+      <div class="card-body d-flex flex-column justify-content-between">
+        <div>
+          <h3 class="card-title fw-bold text-dark">Infinity War </h3>
+          <p class="card-subtitle text-dark mb-2">19/9/2018</p>
+          <div class="mb-3">
+            <label for="podcastProgress" class="form-label text-dark fw-bold" style="font-size:0.9rem;">Progress</label>
+            <div class="progress" style="height: 8px;">
+              <div class="progress-bar bg-danger" id="podcastProgress" role="progressbar" style="width: 60%;" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+          <p class="card-text text-dark" style="font-size:1rem;">
+            As Thanos rises to claim the Infinity Stones, the Avengers and their allies must stand together against impossible odds. 
+            Worlds collide, friendships are tested, and sacrifices are made as the fate of the universe hangs in the balance. 
+            This is the battle before the Endgame — the moment where heroes prove their worth.
+          </p>
+        </div>
+        <div class="mt-3 d-flex gap-2">
+          <button class="btn btn-danger flex-fill fw-bold"><i class="fas fa-podcast me-2"></i>Podcast</button>
+          <button class="btn btn-outline-dark flex-fill fw-bold"><i class="far fa-clock me-2"></i>43 mins</button>
+          <button class="btn btn-dark flex-fill fw-bold"><i class="fas fa-play me-2"></i>Play Episode</button>
+        </div>
+      </div>
+    </div>
+    <div class="podcast-img-container" style="flex: 0 0 40%; max-width: 100%; margin-right:-10px">
+      <img src="Images/prod10.jpg" alt="Podcast" class="podcast-img" style="width: 100%; height: 100%; object-fit: cover; border-radius: 0 0.375rem 0.375rem 0;" />
+    </div>
+  </div>
+</div>
+
+    </div>  
+    <div class="row">
+  <div class="card col-12 shadow-lg mb-5 bg-body rounded podcast-card d-flex flex-row align-items-between" style="max-width: 100%; margin: 40px auto; min-height: 280px;">
+    <div class="podcast-card-body-wrap flex-grow-1 d-flex flex-column" style="min-width:0;">
+      <div class="card-body d-flex flex-column justify-content-between">
+        <div>
+          <h3 class="card-title fw-bold text-dark">Spider-Man: No Way Home</h3>
+          <p class="card-subtitle text-dark mb-2">20/9/2025</p>
+          <div class="mb-3">
+            <label for="podcastProgress" class="form-label text-dark fw-bold" style="font-size:0.9rem;">Progress</label>
+            <div class="progress" style="height: 8px;">
+              <div class="progress-bar bg-danger" id="podcastProgress" role="progressbar" style="width: 60%;" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+          <p class="card-text text-dark" style="font-size:1rem;">
+            Peter Parker’s identity is revealed, forcing him to seek help from Doctor Strange. 
+            But when a spell goes wrong, villains from across the multiverse arrive. 
+            Friendships, sacrifice, and destiny collide in this epic Spider‑Man adventure.
+          </p>
+        </div>
+        <div class="mt-3 d-flex gap-2">
+          <button class="btn btn-danger flex-fill fw-bold"><i class="fas fa-podcast me-2"></i>Podcast</button>
+          <button class="btn btn-outline-dark flex-fill fw-bold"><i class="far fa-clock me-2"></i>43 mins</button>
+          <button class="btn btn-dark flex-fill fw-bold"><i class="fas fa-play me-2"></i>Play Episode</button>
+        </div>
+      </div>
+    </div>
+    <div class="podcast-img-container" style="flex: 0 0 40%; max-width: 100%; margin-right:-10px">
+      <img src="Images/prod12.jpg" alt="Spider-Man" class="podcast-img" style="width: 100%; height: 100%; object-fit: fit; border-radius: 0 0.375rem 0.375rem 0;" />
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="card col-12 shadow-lg mb-5 bg-body rounded podcast-card d-flex flex-row align-items-between" style="max-width: 100%; margin: 40px auto; min-height: 280px;">
+    <div class="podcast-card-body-wrap flex-grow-1 d-flex flex-column" style="min-width:0;">
+      <div class="card-body d-flex flex-column justify-content-between">
+        <div>
+          <h3 class="card-title fw-bold text-dark">Doctor Strange: Multiverse of Madness</h3>
+          <p class="card-subtitle text-dark mb-2">20/9/2025</p>
+          <div class="mb-3">
+            <label for="podcastProgress" class="form-label text-dark fw-bold" style="font-size:0.9rem;">Progress</label>
+            <div class="progress" style="height: 8px;">
+              <div class="progress-bar bg-info" id="podcastProgress" role="progressbar" style="width: 60%;" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+          <p class="card-text text-dark" style="font-size:1rem;">
+            Doctor Strange journeys into the multiverse, facing alternate realities and dangerous foes. 
+            With Wanda’s chaos magic threatening all existence, Strange must confront his own limits to protect reality itself.
+          </p>
+        </div>
+        <div class="mt-3 d-flex gap-2">
+          <button class="btn btn-info flex-fill fw-bold"><i class="fas fa-podcast me-2"></i>Podcast</button>
+          <button class="btn btn-outline-dark flex-fill fw-bold"><i class="far fa-clock me-2"></i>43 mins</button>
+          <button class="btn btn-dark flex-fill fw-bold"><i class="fas fa-play me-2"></i>Play Episode</button>
+        </div>
+      </div>
+    </div>
+    <div class="podcast-img-container" style="flex: 0 0 40%; max-width: 100%; margin-right:-10px">
+      <img src="Images/prod11.jpg" alt="Doctor Strange" class="podcast-img" style="width: 100%; height: 100%; object-fit: cover; border-radius: 0 0.375rem 0.375rem 0;" />
+    </div>
+  </div>
+</div>
+
+
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-12 text-center mb-4">
+      <h2 class="display-4 text-white fw-bold">Subscribe to Our Social Channels</h2>
+      <p class="lead text-light">Stay connected with us on social media for the latest updates</p>
+    </div>
+  </div>
+  <div class="row justify-content-center g-4">
+
+    <div class="col-lg-3 col-md-6 col-sm-6">
+      <div class="subscription-card bg-white rounded shadow-lg p-4 text-center h-100">
+        <div class="subscription-icon mb-3">
+          <i class="fab fa-whatsapp text-success" style="font-size: 4rem;"></i>
+        </div>
+        <h5 class="subscription-title fw-bold text-dark mb-3">Subscribe Now</h5>
+        <a href="#" class="btn btn-success btn-subscription w-100 mb-3">Go To Link</a>
+        <p class="subscription-text text-muted small">Get instant updates and exclusive content on WhatsApp</p>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6 col-sm-6">
+      <div class="subscription-card bg-white rounded shadow-lg p-4 text-center h-100">
+        <div class="subscription-icon mb-3">
+          <i class="fab fa-instagram text-danger" style="font-size: 4rem;"></i>
+        </div>
+        <h5 class="subscription-title fw-bold text-dark mb-3">Subscribe Now</h5>
+        <a href="#" class="btn btn-danger btn-subscription w-100 mb-3">Go To Link</a>
+        <p class="subscription-text text-muted small">Follow us for behind-the-scenes content and stories</p>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6 col-sm-6">
+      <div class="subscription-card bg-white rounded shadow-lg p-4 text-center h-100">
+        <div class="subscription-icon mb-3">
+          <i class="fab fa-linkedin text-primary" style="font-size: 4rem;"></i>
+        </div>
+        <h5 class="subscription-title fw-bold text-dark mb-3">Subscribe Now</h5>
+        <a href="#" class="btn btn-primary btn-subscription w-100 mb-3">Go To Link</a>
+        <p class="subscription-text text-muted small">Connect with us for professional updates and insights</p>
+      </div>
+    </div>
+    
+
+    <div class="col-lg-3 col-md-6 col-sm-6">
+      <div class="subscription-card bg-white rounded shadow-lg p-4 text-center h-100">
+        <div class="subscription-icon mb-3">
+          <i class="fab fa-twitter text-info" style="font-size: 4rem;"></i>
+        </div>
+        <h5 class="subscription-title fw-bold text-dark mb-3">Subscribe Now</h5>
+        <a href="#" class="btn btn-info btn-subscription w-100 mb-3">Go To Link</a>
+        <p class="subscription-text text-muted small">Follow for real-time updates and news</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <!-- Footer Section -->
+<footer class="bg-dark text-light pt-5 pb-3">
+  <div class="container">
+    <div class="row">
+      <!-- Company Info -->
+      <div class="col-lg-3 col-md-6 mb-4">
+        <h5 class="text-uppercase mb-3">Marvel Universe</h5>
+        <p class="text-muted">Your trusted partner for premium sports wear and athletic equipment. Quality and performance in every product.</p>
+        <div class="d-flex">
+          <a href="#" class="text-light me-3"><i class="fab fa-facebook fs-4"></i></a>
+          <a href="#" class="text-light me-3"><i class="fab fa-twitter fs-4"></i></a>
+          <a href="#" class="text-light me-3"><i class="fab fa-instagram fs-4"></i></a>
+          <a href="#" class="text-light"><i class="fab fa-linkedin fs-4"></i></a>
+        </div>
+      </div>
+      
+      <!-- Quick Links -->
+      <div class="col-lg-3 col-md-6 mb-4">
+        <h5 class="text-uppercase mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-muted text-decoration-none">Home</a></li>
+          <li><a href="#" class="text-muted text-decoration-none">About Us</a></li>
+          <li><a href="#" class="text-muted text-decoration-none">Products</a></li>
+          <li><a href="#" class="text-muted text-decoration-none">Contact</a></li>
+          <li><a href="#" class="text-muted text-decoration-none">Blog</a></li>
+        </ul>
+      </div>
+      
+      <!-- Store Locations -->
+      <div class="col-lg-3 col-md-6 mb-4">
+        <h5 class="text-uppercase mb-3">Our Stores</h5>
+        <ul class="list-unstyled">
+          <li class="text-muted mb-2">
+            <i class="fas fa-map-marker-alt me-2"></i>
+            Alexandria Branch
+          </li>
+          <li class="text-muted mb-2">
+            <i class="fas fa-map-marker-alt me-2"></i>
+            Cairo Branch
+          </li>
+          <li class="text-muted mb-2">
+            <i class="fas fa-map-marker-alt me-2"></i>
+            Mansoura Branch
+          </li>
+        </ul>
+      </div>
+      
+      <!-- Contact Info -->
+      <div class="col-lg-3 col-md-6 mb-4">
+        <h5 class="text-uppercase mb-3">Contact Info</h5>
+        <ul class="list-unstyled">
+          <li class="text-muted mb-2">
+            <i class="fas fa-phone me-2"></i>
+            +20 123 456 7890
+          </li>
+          <li class="text-muted mb-2">
+            <i class="fas fa-envelope me-2"></i>
+            info@mcu.com
+          </li>
+          <li class="text-muted mb-2">
+            <i class="fas fa-clock me-2"></i>
+            Mon - Sat: 9AM - 9PM
+          </li>
+          <li class="text-muted">
+            <i class="fas fa-clock me-2"></i>
+            Sunday: 10AM - 6PM
+          </li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- Newsletter Subscription -->
+    <div class="row border-top pt-4 mt-4">
+      <div class="col-md-8 mb-3">
+        <h6 class="text-uppercase mb-3">Subscribe to our Newsletter</h6>
+        <div class="input-group">
+          <input type="email" class="form-control" placeholder="Enter your email address">
+          <button class="btn btn-secondary" type="button">Subscribe</button>
+        </div>
+      </div>
+      <div class="col-md-4 text-md-end">
+        <p class="text-muted mb-0">Stay updated with our latest offers and news</p>
+      </div>
+    </div>
+    
+    <!-- Copyright -->
+    <div class="row border-top pt-3 mt-3">
+      <div class="col-md-6">
+        <p class="text-muted mb-0">&copy; 2025 Marvel Company. All rights reserved.</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <a href="#" class="text-muted text-decoration-none me-3">Privacy Policy</a>
+        <a href="#" class="text-muted text-decoration-none me-3">Terms of Service</a>
+        <a href="#" class="text-muted text-decoration-none">Support</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+    <script src="Scripts/bootstrap.bundle.min.js"></script>
+    <script src="Scripts/script.js"></script>
+  </body>
+</html>
+</html>
